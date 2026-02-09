@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Greeting - Ketua Kelas</title>
+    <link rel="stylesheet" href="hadiah.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<audio id="backsound" loop>
+    <source src="Music/seasons.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="backsound2">
+    <source src="fahhhhhhhhhhhhhh.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="container">
+        <section id="page1" class="card">
+            <div class="header">
+                <button class="back-btn"><i class="fas fa-chevron-left"></i></button>
+                <h2>Gift Greeting</h2>
+            </div>
+            <div class="gift-box">
+                <img src="—Pngtree—3d realistic gift boxes with_8649914.png" alt="Gift" class="main-gift">
+            </div>
+            <h1>Your surprise is waiting!</h1>
+            <p class="description">Enter your name to see what your class leader has prepared for you.</p>
+            <div class="input-group">
+                <label>Nama lu siape mpruy</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user-circle"></i>
+                    <input type="text" id="studentName" placeholder="Type your name here...">
+                </div>
+            </div>
+            <div class="pagination">
+                <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button class="btn-primary" onclick="validateAndGo()">Open My Gift 🎁</button>
+        </section>
+        <section id="pageLast" class="card hidden">
+    <div class="header">
+        <button class="back-btn" onclick="switchBackToResult()"><i class="fas fa-chevron-left"></i></button>
+        <h2>Surprise Reveal! 🎊</h2>
+    </div>
+    
+    <div class="komuk-single-container">
+        <h1>SELAMAT YA MPRUY</h1>
+        <p class="description">Langsung dipake aja hadiah nyaa</p>
+        
+        <div class="big-photo-wrapper">
+            <img src="WhatsApp Image 2026-02-09 at 17.49.36.jpeg" class="komuk-img-big">
+        </div>
+    </div>
+
+    <button class="btn-primary" onclick="location.reload()">Mulai Lagi 🔄</button>
+</section>
+        <section id="page2" class="card hidden">
+            <div class="header">
+                <button class="back-btn" onclick="goToPage(1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="pagination-header">
+                    <span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+                </div>
+            </div>
+            <h2 class="title-gender">Pilih Gender Kamu</h2>
+            <p class="description">Hampir sampai! Pilih gender kamu dulu supaya hadiahnya pas ya.</p>
+            <div class="gender-selection">
+                <div class="gender-card" id="cardCewe" onclick="selectGender('cewe')">
+                    <img src="94583247-569f-47a0-8ca4-9ff5ec3c58a5.jpg" alt="Female">
+                    <h3>Cewe</h3>
+                    <span>FEMALE</span>
+                </div>
+                <div class="gender-card" id="cardCowo" onclick="selectGender('cowo')">
+                    <img src="e035717e-a755-485a-86c7-c165a4f7bb80.jpg" alt="Male">
+                    <h3>Cowo</h3>
+                    <span>MALE</span>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="processGender()">Lanjut ❯</button>
+        </section>
+
+        <section id="pageResult" class="card hidden">
+            <div class="header">
+                <button class="back-btn" onclick="stopMusic(); goToPage(2)"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="resultTitle">Gift Reveal</h2>
+            </div>
+
+            <div id="contentCewe" class="hidden">
+                <div class="result-box">
+                    <h1>Selamat yaa cantikk <span class="nameDisplay"></span>!</h1>
+                    <p class="description">Ini hadiah dari ketua kelas mu wwkwkwk</p>
+                </div>
+                <div class="photo-container">
+                    <img src="kalauu mau ambil izinn duku yaa.jpg" class="profile-photo" alt="Cewe">
+                </div>
+                <button class="btn-primary" onclick="goLast()">Lihat Hadiah Sekarang 🎁</button>
+            </div>
+
+            <div id="contentCowo" class="hidden">
+                <div class="result-box">
+                    <span class="badge">BIG WINS BRO! 🏆</span>
+                    <h1>Selamat yaaaa jembut <span class="nameDisplay"></span>! 😎</h1>
+                    <p class="description">Ini hadiah spesial dari ketua kelas lu yang paling ganteng sejagat raya 🔥</p>
+                </div>
+                <div class="photo-container">
+                    <img src="sapi wah si ngntd.jpg" class="profile-photo" alt="Cowo">
+                </div>
+                <button class="btn-primary" onclick="goLast()">BUKA HADIAHNYA! ⚡</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="hadiah.js"></script>
+</body>
+</html>
